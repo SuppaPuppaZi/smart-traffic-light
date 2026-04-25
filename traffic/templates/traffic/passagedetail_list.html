@@ -1,0 +1,41 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}Детали проезда{% endblock %}
+
+{% block content %}
+<h1>Детали проезда</h1>
+
+{% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+<div><a href="{% url 'passagedetail_create' %}">Добавить деталь проезда</a></div>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>История</th>
+            <th>Тип ТС</th>
+            <th>Количество</th>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for pd in passage_details %}
+        <tr>
+            <td>{{ pd.id }}</td>
+            <td>{{ pd.history }}</td>
+            <td>{{ pd.vehicle_type }}</td>
+            <td>{{ pd.count }}</td>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <td>
+                <a href="{% url 'passagedetail_update' pd.pk %}">Редактировать</a>
+                <a href="{% url 'passagedetail_delete' pd.pk %}" onclick="return confirm('Вы уверены, что хотите удалить эту запись?')">Удалить</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

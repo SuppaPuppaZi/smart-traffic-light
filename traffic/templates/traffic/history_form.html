@@ -1,0 +1,77 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Редактирование записи{% else %}Добавление записи{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Редактирование записи{% else %}Добавление новой записи{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label>Направление:</label>
+        {{ form.direction }}
+        {% if form.direction.errors %}
+            <ul class="errorlist">
+                {% for error in form.direction.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Дата и время включения:</label>
+        <input type="datetime-local" name="datetime_on" 
+               value="{% if form.instance.pk %}{{ form.datetime_on.value|date:'Y-m-d\\TH:i' }}{% else %}{{ form.datetime_on.value|date:'Y-m-d\\TH:i'|default:'' }}{% endif %}" required>
+        {% if form.datetime_on.errors %}
+            <ul class="errorlist">
+                {% for error in form.datetime_on.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Дата и время выключения:</label>
+        <input type="datetime-local" name="datetime_off" 
+               value="{% if form.instance.pk %}{{ form.datetime_off.value|date:'Y-m-d\\TH:i' }}{% else %}{{ form.datetime_off.value|date:'Y-m-d\\TH:i'|default:'' }}{% endif %}">
+        {% if form.datetime_off.errors %}
+            <ul class="errorlist">
+                {% for error in form.datetime_off.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Количество проехавших:</label>
+        {{ form.cars_passed }}
+        {% if form.cars_passed.errors %}
+            <ul class="errorlist">
+                {% for error in form.cars_passed.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Количество в ожидании:</label>
+        {{ form.cars_waiting }}
+        {% if form.cars_waiting.errors %}
+            <ul class="errorlist">
+                {% for error in form.cars_waiting.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <button type="submit">{% if form.instance.pk %}Обновить{% else %}Сохранить{% endif %}</button>
+    </div>
+</form>
+{% endblock %}

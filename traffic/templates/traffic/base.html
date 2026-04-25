@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Умный светофор{% endblock %}</title>
+    <meta charset="utf-8">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="header">
+        <div class="user-info">
+            {% if user.is_authenticated %}
+                <span>Пользователь: {{ user.username }} ({{ user.userprofile.get_role_display }})</span>
+                <a href="{% url 'logout' %}">Выход</a>
+            {% else %}
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% if user.is_authenticated %}
+    <div class="nav">
+        <a href="{% url 'history_list' %}">История работы</a>
+        <a href="{% url 'direction_list' %}">Направления</a>
+        <a href="{% url 'vehicletype_list' %}">Типы ТС</a>
+        <a href="{% url 'intersection_list' %}">Перекрестки</a>
+        <a href="{% url 'passagedetail_list' %}">Детали проезда</a>
+        {% if user.userprofile.role == 'admin' %}
+            <a href="/admin/" class="admin-link">Админ-панель</a>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

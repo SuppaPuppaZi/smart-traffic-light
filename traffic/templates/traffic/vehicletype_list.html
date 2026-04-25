@@ -1,0 +1,39 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}Типы ТС{% endblock %}
+
+{% block content %}
+<h1>Типы транспортных средств</h1>
+
+{% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+<div><a href="{% url 'vehicletype_create' %}">Добавить тип ТС</a></div>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Средняя длина (м)</th>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for vt in vehicle_types %}
+        <tr>
+            <td>{{ vt.id }}</td>
+            <td>{{ vt.name }}</td>
+            <td>{{ vt.average_length }}</td>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <td>
+                <a href="{% url 'vehicletype_update' vt.pk %}">Редактировать</a>
+                <a href="{% url 'vehicletype_delete' vt.pk %}" onclick="return confirm('Вы уверены, что хотите удалить тип ТС "{{ vt.name }}"?')">Удалить</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Редактирование{% else %}Добавление{% endif %} перекрестка{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Редактирование{% else %}Добавление{% endif %} перекрестка</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group"><label>Название:</label>{{ form.name }}</div>
+    <div class="form-group"><label>Адрес:</label>{{ form.address }}</div>
+    <div class="form-group"><label>Светофор:</label>{{ form.traffic_light }}</div>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

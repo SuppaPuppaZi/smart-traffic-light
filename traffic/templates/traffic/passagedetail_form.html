@@ -1,0 +1,14 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Редактирование{% else %}Добавление{% endif %} детали проезда{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Редактирование{% else %}Добавление{% endif %} детали проезда</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group"><label>История работы:</label>{{ form.history }}</div>
+    <div class="form-group"><label>Тип ТС:</label>{{ form.vehicle_type }}</div>
+    <div class="form-group"><label>Количество:</label>{{ form.count }}</div>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

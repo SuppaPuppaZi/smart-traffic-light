@@ -1,0 +1,41 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}Перекрестки{% endblock %}
+
+{% block content %}
+<h1>Перекрестки</h1>
+
+{% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+<div><a href="{% url 'intersection_create' %}">Добавить перекресток</a></div>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Адрес</th>
+            <th>Светофор</th>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for intersection in intersections %}
+        <tr>
+            <td>{{ intersection.id }}</td>
+            <td>{{ intersection.name }}</td>
+            <td>{{ intersection.address }}</td>
+            <td>{{ intersection.traffic_light }}</td>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <td>
+                <a href="{% url 'intersection_update' intersection.pk %}">Редактировать</a>
+                <a href="{% url 'intersection_delete' intersection.pk %}" onclick="return confirm('Вы уверены, что хотите удалить перекресток "{{ intersection.name }}"?')">Удалить</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

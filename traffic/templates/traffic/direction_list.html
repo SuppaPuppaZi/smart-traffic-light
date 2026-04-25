@@ -1,0 +1,41 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}Направления движения{% endblock %}
+
+{% block content %}
+<h1>Направления движения</h1>
+
+{% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+<div>
+    <a href="{% url 'direction_create' %}">Добавить направление</a>
+</div>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Описание</th>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for direction in directions %}
+        <tr>
+            <td>{{ direction.id }}</td>
+            <td>{{ direction.name }}</td>
+            <td>{{ direction.description }}</td>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <td>
+                <a href="{% url 'direction_update' direction.pk %}">Редактировать</a>
+                <a href="{% url 'direction_delete' direction.pk %}" onclick="return confirm('Вы уверены, что хотите удалить направление \"{{ direction.name }}\"?')">Удалить</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

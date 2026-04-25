@@ -1,0 +1,13 @@
+[MASTER]
+ignore=migrations,__pycache__,venv,env,.venv
+fail-under=7.0
+
+[MESSAGES CONTROL]
+disable=C0111,C0103,R0903,R0201,W0703,C0413,W0613,W0621,R0801,E1101
+
+[REPORTS]
+output-format=text
+score=yes
+
+[FORMAT]
+max-line-length=120

@@ -1,0 +1,51 @@
+{% extends 'traffic/base.html' %}
+
+{% block title %}Умный светофор - история{% endblock %}
+
+{% block content %}
+<h1>История работы умного светофора</h1>
+    
+{% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+<div>
+    <a href="{% url 'history_create' %}">Добавить новую запись</a>
+</div>
+{% endif %}
+
+<form method="post" id="delete-form" class="hidden-form">
+    {% csrf_token %}
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Направление</th>
+            <th>Время включения</th>
+            <th>Время выключения</th>
+            <th>Проехало</th>
+            <th>Ожидало</th>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for history in histories %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ history.direction.name }}</td>
+            <td>{{ history.datetime_on|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ history.datetime_off|date:"Y-m-d H:i:s"|default:"Не завершено" }}</td>
+            <td>{{ history.cars_passed }}</td>
+            <td>{{ history.cars_waiting }}</td>
+            {% if user.userprofile.role == 'admin' or user.userprofile.role == 'dispatcher' %}
+            <td>
+                <a href="{% url 'history_update' history.pk %}">Редактировать</a>
+                <a href="{% url 'history_delete' history.pk %}" onclick="return confirm('Вы уверены, что хотите удалить эту запись?')">Удалить</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
